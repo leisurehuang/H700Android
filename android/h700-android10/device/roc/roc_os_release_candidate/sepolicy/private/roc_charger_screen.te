@@ -2,8 +2,11 @@
 # under the charger domain (vendor hw rc, class charger) and draws the battery
 # frame into the framebuffer through toybox utilities (gunzip/dd/sleep) from
 # /system/bin. The stock charger.te of this baseline grants no system-file
-# access; rx on system_file covers the script interpreter and utilities, and
-# entrypoint is required because init starts the service with
-# seclabel u:r:charger:s0, making the executed script the domain entrypoint.
+# access. The script gets a dedicated exec type because SELinux requires
+# `entrypoint` on the executed file when init starts a service with
+# seclabel u:r:charger:s0 (a blanket entrypoint grant on system_file is
+# blocked by the domain.te neverallow).
+type roc_charge_screen_exec, exec_type, system_file_type, file_type;
+allow charger roc_charge_screen_exec:file { getattr open read ioctl lock map execute entrypoint };
 allow charger system_file:dir r_dir_perms;
-allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans entrypoint };
+allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans };

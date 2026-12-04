@@ -2226,8 +2226,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/sepolicy/private/file_contexts",
-      "bytes": 344,
-      "sha256": "2874642437b58fc72865b0960d9fa2c997dff237eb12304151a5ff12cff80706",
+      "bytes": 553,
+      "sha256": "4ca216cd4700759ef0ccc4ccf0567ebc723e10509f5b7dee06b5af9b2d218e9c",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17936,8 +17936,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/sepolicy/private/roc_charger_screen.te",
-      "bytes": 670,
-      "sha256": "694058cf6ce997f38e4b8dd2b02debf7fa91f9b009fe3bc2294526b56abd56b0",
+      "bytes": 864,
+      "sha256": "9e46b86211eb906026f9abe56e89b4e4997d4f2ae1127822d681347094fb3ab9",
       "mode": 420,
       "input": {
         "kind": "repository",

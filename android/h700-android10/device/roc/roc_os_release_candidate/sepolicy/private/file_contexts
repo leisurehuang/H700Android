@@ -3,3 +3,6 @@
 # same convention as /default.prop and /rgsp-persist on this root-as-system
 # layout, and charger.te already grants r_dir_file(charger, rootfs).
 /res/images/charger(/.*)?        u:object_r:rootfs:s0
+# roc-charge-screen service script: dedicated exec type so the charger domain
+# can use it as its entrypoint (see roc_charger_screen.te).
+/system/bin/roc-charge-screen\.sh u:object_r:roc_charge_screen_exec:s0
