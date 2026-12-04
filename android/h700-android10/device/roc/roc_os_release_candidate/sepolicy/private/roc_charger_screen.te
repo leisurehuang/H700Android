@@ -1,0 +1,7 @@
+# roc-charge-screen (issue #1, 2026-12-04): the charge screen service runs
+# under the charger domain (vendor hw rc, class charger) and draws the battery
+# frame into the framebuffer through toybox utilities (gunzip/dd/sleep) from
+# /system/bin. The stock charger.te of this baseline grants no system-file
+# access; rx on system_file covers the script interpreter and utilities.
+allow charger system_file:dir r_dir_perms;
+allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans };

@@ -488,7 +488,11 @@ static void process_key(charger* charger, int code, int64_t now) {
             if (now >= reboot_timeout) {
                 LOGW("[%" PRId64 "] stop animation and clear screen\n", now);
                 reset_animation(charger->batt_anim);
-                healthd_draw->clear_screen();
+                /* On H700 charger boots gr_init never completes (graphics stay
+                 * unavailable), so healthd_draw can be null here; without the
+                 * guard the 2s power-key hold segfaults the charger process
+                 * and the in-place boot property is never set (issue #1). */
+                if (healthd_draw) healthd_draw->clear_screen();
                 /* We do not currently support booting from charger mode on
                    all devices. Check the property and continue booting or reboot
                    accordingly. */
@@ -533,7 +537,7 @@ static void process_key(charger* charger, int code, int64_t now) {
                 } else {
                     reset_animation(charger->batt_anim);
                     charger->next_screen_transition = -1;
-                    healthd_draw->clear_screen();
+                    if (healthd_draw) healthd_draw->clear_screen();
                     if (charger->charger_connected)
                     request_suspend(true);
                 }

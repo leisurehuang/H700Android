@@ -57,6 +57,11 @@ def check_properties(system, work):
         for key, value in checks.items():
             if values.get(key) != value:
                 raise ValueError(f'Built system does not satisfy {key}={value}')
+    # Charger-mode dead-end fix (issue #1): healthd must continue a full boot
+    # in place on a ~2s power-key hold; the property is required regardless of
+    # the eng/user allowance above.
+    if values.get('ro.enable_boot_charger_mode') != 'true':
+        raise ValueError('Built system does not satisfy ro.enable_boot_charger_mode=true')
 
 
 def boot_prefix(inputs, system, work):

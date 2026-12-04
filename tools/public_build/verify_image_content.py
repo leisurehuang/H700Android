@@ -133,6 +133,65 @@ def main() -> int:
     check('system: LeanKeyboard.apk present',
           debugfs_dump(sysraw, '/system/app/LeanKeyboard/LeanKeyboard.apk', lk))
 
+    # --- system: charger-mode UI resources (issue #1, 2026-12-04) ---
+    # A charger boot runs only the charger class (no Zygote/bootanim), so
+    # healthd (/charger) owns the screen; without /res animation resources it
+    # repaints nothing and the boot ramdisk's loading frame stays on forever.
+    # PNGs are byte-pinned to system/core/healthd/images in the build tree.
+    for name, pinned in (('battery_scale.png', '7c95e165f9696d9aa61cf5abcb5cbbafd6a00e3ebb50ac20e1fbc533834a8cfe'),
+                         ('battery_fail.png', 'a6adc7aaeee6bb1db8ad1dc3d6c2185b166fa106286092d300bfbb0aefae00a2')):
+        out = tmp / name
+        if debugfs_dump(sysraw, f'/res/images/charger/{name}', out):
+            check(f'system: /res/images/charger/{name} matches healthd source',
+                  hashlib.sha256(out.read_bytes()).hexdigest() == pinned,
+                  f'{out.stat().st_size} bytes')
+        else:
+            check(f'system: /res/images/charger/{name} present', False)
+    dp = tmp / 'default.prop'
+    if debugfs_dump(sysraw, '/default.prop', dp):
+        check('system: default.prop enables boot from charger mode',
+              'ro.enable_boot_charger_mode=true' in dp.read_text(errors='replace'))
+    else:
+        check('system: default.prop present', False)
+
+    # --- system: roc-charge-screen (issue #1, 2026-12-04) ---
+    # On H700 charger boots healthd's minui graphics never initialize (its
+    # process runs, but fb0 is never opened), so the ROM ships its own fb0
+    # renderer: a shell loop painting per-capacity frames from /res. Frames
+    # are byte-pinned to the device-tree assets; the restored vendor hw rc
+    # must register both the charger service and this screen service.
+    cs = tmp / 'roc-charge-screen.sh'
+    if debugfs_dump(sysraw, '/system/bin/roc-charge-screen.sh', cs):
+        ctxt = cs.read_text(errors='replace')
+        check('system: roc-charge-screen.sh paints fb0 from /res frames',
+              'gunzip -c "$DIR/charge_' in ctxt and '/sys/class/power_supply/battery/capacity' in ctxt)
+    else:
+        check('system: roc-charge-screen.sh present', False)
+    frame_pins = {
+        'charge_0.raw.gz': '1836',
+        'charge_1.raw.gz': '1896',
+        'charge_2.raw.gz': '1922',
+        'charge_3.raw.gz': '1891',
+        'charge_4.raw.gz': '1884',
+        'charge_5.raw.gz': '1833',
+    }
+    for name, size in frame_pins.items():
+        out = tmp / name
+        if debugfs_dump(sysraw, f'/res/images/charger/{name}', out):
+            check(f'system: /res/images/charger/{name} present ({size} bytes)',
+                  out.stat().st_size == int(size))
+        else:
+            check(f'system: /res/images/charger/{name} present', False)
+    hwrc = tmp / 'init.sun50iw9p1.rc'
+    if debugfs_dump(venraw, '/etc/init/hw/init.sun50iw9p1.rc', hwrc):
+        htxt = hwrc.read_text(errors='replace')
+        check('vendor: init.sun50iw9p1.rc registers charger + charge screen',
+              'service vendor.charger /charger' in htxt
+              and 'service roc-charge-screen /system/bin/roc-charge-screen.sh' in htxt
+              and 'seclabel u:r:charger:s0' in htxt)
+    else:
+        check('vendor: init.sun50iw9p1.rc present', False)
+
     # --- vendor: VPU hardware decoder declarations + ABI-correct plugins ---
     codecs = tmp / 'media_codecs.xml'
     if debugfs_dump(venraw, '/etc/media_codecs.xml', codecs):

@@ -46,8 +46,8 @@
     },
     {
       "path": "device/roc/h700-common/device.mk",
-      "bytes": 2164,
-      "sha256": "3fa4d05dadd003c2b364876fa649806480219d089bbce4b069ee31cf8e14899b",
+      "bytes": 4521,
+      "sha256": "25b7c7cb8233f21a3168e56649e2bc2cf66f7401d8f00a33eebae26df56cd084",
       "mode": 511,
       "input": {
         "kind": "repository",
@@ -2226,8 +2226,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/sepolicy/private/file_contexts",
-      "bytes": 70,
-      "sha256": "1a688817614b6d259a98133be23605d1c33f3e088d3ea34f81500fa5977ee102",
+      "bytes": 344,
+      "sha256": "2874642437b58fc72865b0960d9fa2c997dff237eb12304151a5ff12cff80706",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17666,8 +17666,8 @@
     },
     {
       "path": "system/core/healthd/healthd_mode_charger.cpp",
-      "bytes": 26614,
-      "sha256": "7d222144ee4c2d15d9df715b3db8b40b328cddc8506b5b6fffc2f3f868c0bdfe",
+      "bytes": 26964,
+      "sha256": "1bee8860a91fc097b7243f831171076c7cb7d31b6ca94db62f08655ded97190c",
       "mode": 493,
       "input": {
         "kind": "repository",
@@ -17852,6 +17852,96 @@
       "input": {
         "kind": "repository",
         "path": "build-support/public/overlay/frameworks/opt/net/wifi/service/java/com/android/server/wifi/util/InformationElementUtil.java"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/roc-charge-screen.sh",
+      "bytes": 878,
+      "sha256": "bd4ad3e44d0378716549ea8f61f7babe2ae0d1a39d8a087fc9ef687135b5d6c6",
+      "mode": 493,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/roc-charge-screen.sh"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/init.sun50iw9p1.rc",
+      "bytes": 1019,
+      "sha256": "6b62fe7d7e35b453b3030065d5dc1fa33624a9a6c68b3efa9e68764dfe2c4100",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/init.sun50iw9p1.rc"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_0.raw.gz",
+      "bytes": 1836,
+      "sha256": "4940804f605c6cb555da6aa2155cc5cc7c1bdc26d1b40339dbb06732a4b623a4",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_0.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_1.raw.gz",
+      "bytes": 1896,
+      "sha256": "bb52a05dcfc9a33d09f2f9b4c81f90b2c650f1532e085ee86ad89412eba865e3",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_1.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_2.raw.gz",
+      "bytes": 1922,
+      "sha256": "9548f6c945bc92104b8bf55eeb6c20ebad3e9f8ebfe70d0a37a868e33b06e51a",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_2.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_3.raw.gz",
+      "bytes": 1891,
+      "sha256": "2565529bb886ad4423fc14f68d72e28f0078f15d132064575d00752fb6949b76",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_3.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_4.raw.gz",
+      "bytes": 1884,
+      "sha256": "f0e7588e6c620f900e7e6725896c3169ff821db2e3c8ef9dac77fdea0989e4c6",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_4.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/h700-common/charger/charge_5.raw.gz",
+      "bytes": 1833,
+      "sha256": "ad2f37c5cc923ee7d8e0bb176f645fa5c4c770618da7c8a7f0f7eb6de3fd54bc",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/h700-common/charger/charge_5.raw.gz"
+      }
+    },
+    {
+      "path": "device/roc/roc_os_release_candidate/sepolicy/private/roc_charger_screen.te",
+      "bytes": 516,
+      "sha256": "b9f29a50d2fdfc9031d80da43e906880baa14c2586e6016c8c310d8cf0de061a",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/roc_os_release_candidate/sepolicy/private/roc_charger_screen.te"
       }
     }
   ],

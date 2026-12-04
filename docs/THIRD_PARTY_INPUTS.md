@@ -9,3 +9,4 @@
 - Mali/GLES 私有输入、完整上游镜像与签名私钥只在本地保存；公开哈希不等于已上传文件。
 
 快照是修改层恢复资料，不替代上游完整源码、二进制来源或各自的许可说明。
+- issue #1 充电屏引入的 `battery_scale.png`/`battery_fail.png` 取自构建树内 AOSP `system/core/healthd/images/`（Apache-2.0，随该快照保留通知），经 `PRODUCT_COPY_FILES` 原样装入 `/res/images/charger/`；`charge_*.raw.gz` 帧为本项目生成的原始像素资产，不含第三方内容。

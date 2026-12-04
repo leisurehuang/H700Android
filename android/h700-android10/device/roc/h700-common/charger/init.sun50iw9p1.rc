@@ -1,0 +1,21 @@
+# ROC OS issue #1 fix (2026-12-04): /init.rc imports this file by hardware
+# name at rc-parse time in EVERY boot mode. The Allwinner board init it was
+# meant to load was intentionally replaced by the single-card ramdisk flow,
+# so the file was missing and `service vendor.charger` (the only charger-class
+# service) never existed: in charger mode init started nothing, nothing ever
+# drew, and the boot ramdisk's loading frame stayed on screen forever.
+service vendor.charger /charger
+    class charger
+    user root
+    group shell root system wakelock input log
+    seclabel u:r:charger:s0
+
+# Charge screen: healthd's minui graphics never initialize in H700 charger
+# boots (input/battery loops keep running, fb0 is never opened), so this
+# draws the battery frame straight into fb0 every 2s; sepolicy grants the
+# charger domain exec on system files and read on the rootfs frames.
+service roc-charge-screen /system/bin/roc-charge-screen.sh
+    class charger
+    user root
+    group root
+    seclabel u:r:charger:s0

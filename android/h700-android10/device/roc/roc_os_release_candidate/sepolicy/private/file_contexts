@@ -1,1 +1,5 @@
 /system/bin/roc-power-release    u:object_r:roc_power_release_exec:s0
+# healthd charger-mode animation resources (device.mk PRODUCT_COPY_FILES);
+# same convention as /default.prop and /rgsp-persist on this root-as-system
+# layout, and charger.te already grants r_dir_file(charger, rootfs).
+/res/images/charger(/.*)?        u:object_r:rootfs:s0
