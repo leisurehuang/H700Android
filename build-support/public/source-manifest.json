@@ -46,8 +46,8 @@
     },
     {
       "path": "device/roc/h700-common/device.mk",
-      "bytes": 4521,
-      "sha256": "25b7c7cb8233f21a3168e56649e2bc2cf66f7401d8f00a33eebae26df56cd084",
+      "bytes": 4624,
+      "sha256": "b85c99d9ac3d441eb68324c20f5c8ff161870eb06e4733b8fc3f9d612e8769a7",
       "mode": 511,
       "input": {
         "kind": "repository",

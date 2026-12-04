@@ -46,11 +46,14 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 # (/charger) owns the screen. Its animation lives in root filesystem resources
 # resolved by minui relative to /res/images (bootable/recovery/minui/
 # resources.cpp). Without these files nothing repaints the screen and the boot
-# ramdisk's "loading" frame stays on forever (issue #1). charger.te grants
-# r_dir_file(charger, rootfs); the candidate sepolicy labels the files rootfs.
-PRODUCT_COPY_FILES += \
-    system/core/healthd/images/battery_scale.png:root/res/images/charger/battery_scale.png \
-    system/core/healthd/images/battery_fail.png:root/res/images/charger/battery_fail.png
+# ramdisk's "loading" frame stays on forever (issue #1). charger_res_images is
+# AOSP healthd's own module for exactly this path (system/core/healthd/
+# Android.mk); do NOT also PRODUCT_COPY_FILES the same PNGs - the module's
+# install rule already defines those targets and the build fails with
+# "overriding commands". charger.te grants r_dir_file(charger, rootfs); the
+# candidate sepolicy labels the files rootfs.
+PRODUCT_PACKAGES += \
+    charger_res_images
 
 # healthd's own minui graphics never come up on H700 charger boots (input and
 # battery loops run, fb0 is never opened), so roc-charge-screen draws the
