@@ -8,5 +8,8 @@
 # blocked by the domain.te neverallow).
 type roc_charge_screen_exec, exec_type, system_file_type, file_type;
 allow charger roc_charge_screen_exec:file { getattr open read ioctl lock map execute entrypoint };
+# init stats/reads service files before starting them (seclabel services get
+# no grants from the domain_auto_trans macro).
+allow init roc_charge_screen_exec:file r_file_perms;
 allow charger system_file:dir r_dir_perms;
 allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans };
