@@ -2,6 +2,8 @@
 # under the charger domain (vendor hw rc, class charger) and draws the battery
 # frame into the framebuffer through toybox utilities (gunzip/dd/sleep) from
 # /system/bin. The stock charger.te of this baseline grants no system-file
-# access; rx on system_file covers the script interpreter and utilities.
+# access; rx on system_file covers the script interpreter and utilities, and
+# entrypoint is required because init starts the service with
+# seclabel u:r:charger:s0, making the executed script the domain entrypoint.
 allow charger system_file:dir r_dir_perms;
-allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans };
+allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans entrypoint };

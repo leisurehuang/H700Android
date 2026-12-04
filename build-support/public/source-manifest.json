@@ -17936,8 +17936,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/sepolicy/private/roc_charger_screen.te",
-      "bytes": 516,
-      "sha256": "b9f29a50d2fdfc9031d80da43e906880baa14c2586e6016c8c310d8cf0de061a",
+      "bytes": 670,
+      "sha256": "694058cf6ce997f38e4b8dd2b02debf7fa91f9b009fe3bc2294526b56abd56b0",
       "mode": 420,
       "input": {
         "kind": "repository",
