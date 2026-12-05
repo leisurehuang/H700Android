@@ -30,10 +30,20 @@
 
 ## 实机验证（RG35XX Plus，adb 直推等效文件）
 
-- 充电开机：🔋 → 加载帧约 2 秒 → 充电屏持续显示 ✅
+- 充电开机：🔋 → 加载帧约 2 秒 → 充电屏持续显示 ✅（permissive su 域直推验证）
 - 探针直接 `setprop sys.boot_from_charger_mode 1` → 原地开机 ✅
-- 长按电源 2 秒原地开机：**未验证**（需要 healthd 空指针补丁，补丁只存在于源码，尚未构建上机）
-- 拔线 10 秒自动关机：**未验证**
+- 长按电源 2 秒原地开机：未验证（需要 healthd 空指针补丁，补丁只存在于源码）
+- 拔线 10 秒自动关机：未验证
+
+## 发布构建验证（2026-12-05，失败待查）
+
+发布构建（含全部修复 + HDMI 音频修复，门禁 34/34）刷入后充电屏**仍不显示**，但：
+
+- healthd 的行为链已恢复：**拔线约 10 秒熄屏**（UNPLUGGED 状态机工作）✅
+- 长按电源不再崩溃 ✅（空指针补丁生效）
+- enforcing 下仍有一层未知的执行链拒绝——permissive 下同一脚本可绘制（已验证）；selinux 三层授权（init execute / charger entrypoint / shell 解释器 read）已离线核验入策略，但实机仍有残留拒绝被内核 ratelimit 吞掉
+
+**下一步（未执行）**：回到 Android 后用 `setprop ctl.start roc-charge-screen` 实时复现执行上下文，当场抓 dmesg 拒绝记录（该方法前两轮分别定位到 init execute 与 shell_exec read 两处缺失）。
 
 ## 已知限制
 
