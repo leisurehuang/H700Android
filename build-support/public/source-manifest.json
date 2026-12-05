@@ -475,6 +475,16 @@
       }
     },
     {
+      "path": "device/roc/rgsp/configs/audio_platform_info.xml",
+      "bytes": 14313,
+      "sha256": "920eb4950decd778ed465bef14a691c382441550eb5a722c52751c24712d3424",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/rgsp/configs/audio_platform_info.xml"
+      }
+    },
+    {
       "path": "device/roc/rgsp/configs/display-config.json",
       "bytes": 43,
       "sha256": "e522770ccb76de4debd7c3345cc46cd0036ba383bd9e8afea69a6fe341542486",
@@ -4486,8 +4496,8 @@
     },
     {
       "path": "device/roc/roc_os_source64/Services/Core/java/com/android/server/audio/AudioService.java",
-      "bytes": 328851,
-      "sha256": "8ce94f05ad862bc99554477a9e349c96a16a32f0adaa8356ba32b55fcf1ac973",
+      "bytes": 330013,
+      "sha256": "11a57bfc4187448a0865499f77dfc0b03af2c08a09685dcd175736ad85c29590",
       "mode": 420,
       "input": {
         "kind": "source",
@@ -14065,6 +14075,16 @@
       }
     },
     {
+      "path": "device/roc/roc_os_source64/configs/audio_platform_info.xml",
+      "bytes": 14313,
+      "sha256": "920eb4950decd778ed465bef14a691c382441550eb5a722c52751c24712d3424",
+      "mode": 420,
+      "input": {
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/rgsp/configs/audio_platform_info.xml"
+      }
+    },
+    {
       "path": "device/roc/roc_os_source64/configs/fstab.sun50iw9p1",
       "bytes": 506,
       "sha256": "249a8023c190380a98e47feac024aa85ee32c40970175f0c45bda95a789e90bc",
@@ -14676,8 +14696,8 @@
     },
     {
       "path": "device/roc/roc_os_source64/roc_os_source64.mk",
-      "bytes": 3010,
-      "sha256": "f2ca2ab5169aae5b3e065b8d7cf47629468b7e57491ea517fb2f75b22403c390",
+      "bytes": 3110,
+      "sha256": "7d840a8243def8a517d3d2ef9d792695f1b58f6618d16ca558564ef51f7ff925",
       "mode": 420,
       "input": {
         "kind": "repository",

@@ -217,6 +217,27 @@ def main() -> int:
                   '/etc/bluetooth/rtkbt.conf', '/etc/init/roc-bt.rc'):
         check(f'vendor: {inner} present', debugfs_dump(venraw, inner, tmp / Path(inner).name))
 
+    # --- vendor: HDMI audio card mapping + framework hotplug (2026-12-05, issue#2) ---
+    # The H700 kernel registers the HDMI PCM as card "ahubhdmi"; cupid's
+    # "sndhdmi" card does not exist and the audio HAL silently falls back to
+    # card0 (speaker) on a missing card name. The fixed platform info must
+    # ship, and services.rocsource must carry the ACTION_HDMI_PLUGGED branch
+    # so AudioPolicyManager learns about the HDMI sink at all (this product
+    # has no HdmiControlService; DisplayPolicy broadcasts from kernel extcon).
+    api = tmp / 'audio_platform_info.xml'
+    if debugfs_dump(venraw, '/etc/audio_platform_info.xml', api):
+        ctxt = api.read_text(errors='replace')
+        check('vendor: audio_platform_info maps OUT_HDMI to ahubhdmi',
+              'card_name="ahubhdmi"' in ctxt and 'card_name="sndhdmi"' not in ctxt)
+    else:
+        check('vendor: audio_platform_info present', False)
+    sj = tmp / 'services.rocsource.jar'
+    if debugfs_dump(sysraw, '/system/framework/services.rocsource.jar', sj):
+        check('system: services.rocsource handles ACTION_HDMI_PLUGGED',
+              jar_dex_has(sj, 'android.intent.action.HDMI_PLUGGED'))
+    else:
+        check('system: services.rocsource.jar present', False)
+
     bad = [n for n, ok in results if not ok]
     print(f'\n{len(results) - len(bad)}/{len(results)} checks passed')
     if bad:
