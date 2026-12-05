@@ -54,10 +54,12 @@ eject）→ 才能弹盘。
 
 ## 3. 发布资产与历史
 
-- 当前 release：fork 仓库 `v0.0.4-patch5`（patch3/4 保留；patch5 = patch4 + WebView 153 + LeanKeyboard + vendorimage 管线修复）。
-历史 release：fork 仓库曾为 `v0.0.4-patch3`（12-01 修复版：recovery boot +
-  自启修复 system + 未动 vendor）。卡刷包 `b869355a…`、升级包 `3d6b22a3…`、
-  boot-fixed.img `c239f4e6…`。哈希纪律：notes 必须回填，旧哈希资产下架。
+- 当前 release：fork 仓库 `v0.0.4-patch6`（patch5 保留；patch6 = HDMI 音频路由修复 + Recovery v2（TF1 /sdcard 直读升级）+ 关机充电部分修复，详见 docs/PATCH6_20261205.md；main 已合并至 90d0ae6）。
+  卡刷包 `78a20d90…`、升级包 `28d51b16…`、boot-fixed-v2.img `6f630b78…`（可选，仅换 recovery v2；boot 其余未动 c239f4e6）。
+  哈希纪律：notes 必须回填，旧哈希资产下架。
+  **已知未闭环**：issue #1 充电屏 enforcing 下不显示（部分修复已发布；调试记录与下一步见 docs/ISSUE1_CHARGER_SCREEN_20261204.md 与本文第 4 节 issue-1 行）；issue #2 HDMI 修复已实机验证并关闭。
+历史 release：patch5（12-03：WebView 153 + LeanKeyboard + vendorimage 管线）、patch3（12-01：recovery boot +
+  自启修复）。boot-fixed.img v1 `c239f4e6…`（被 v2 取代前保留）。
 - 事故史（防重蹈）：①patch3 首发 stale system.img → 内容门禁诞生；
   ②recovery 注入卡 logo（init 注入点在 TF1 检测前）→ 注入点后移
   （`inject_init.py`）；③导航服务自启从未真正工作（APK 路径守卫错）
