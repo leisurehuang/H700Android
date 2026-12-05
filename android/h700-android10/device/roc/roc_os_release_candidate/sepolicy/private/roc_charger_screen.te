@@ -11,5 +11,9 @@ allow charger roc_charge_screen_exec:file { getattr open read ioctl lock map exe
 # init stats the script and needs execute on it before execve (seclabel
 # services get no grants from the domain_auto_trans macro).
 allow init roc_charge_screen_exec:file { getattr open read ioctl lock map execute };
+# The script's shebang makes the kernel open /system/bin/sh (labeled
+# shell_exec, a separate type) as the interpreter; read is required for the
+# script to run at all in enforcing mode.
+allow charger shell_exec:file r_file_perms;
 allow charger system_file:dir r_dir_perms;
 allow charger system_file:file { getattr open read ioctl lock map execute execute_no_trans };
