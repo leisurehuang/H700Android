@@ -10,7 +10,7 @@
 1. **Mac 仓库是唯一真源**：`~/Documents/35xx-plus/H700Android`（origin =
    fork `leisurehuang/H700Android`）。容器内 `/work/H700Android` 只是镜像，
    发布前同步到同 HEAD。构建树 `/work/android` 的受管文件由
-   `source-manifest.json` 逐文件哈希锁定（1782 项）。
+   `source-manifest.json` 逐文件哈希锁定（issue#1 原生绘制器后 1798 项）。
 2. **manifest 只经 `tools/public_build/manifest_tool.py set` 修改**
    （固定序列化契约；手改 json 会产生键序/缩进万行伪 diff 并分裂两份副本）。
 3. **发布只走一键管线**：`/Volumes/MORE/roc-build/release.sh`
@@ -70,7 +70,7 @@ eject）→ 才能弹盘。
 
 | 任务 | 素材/位置 | 技术上下文 |
 | --- | --- | --- |
-| **issue #1 关机充电修复（发布构建验证未通过，调试暂停）** | `docs/ISSUE1_CHARGER_SCREEN_20261204.md`（根因/方案/三轮验证全记录） | 充电模式三断链：hw rc 缺失致 vendor.charger 未注册 / healthd 图形不初始化 / process_key 空指针崩溃。修复已全部实现并发布构建（合并 issue #2 HDMI 修复，门禁 34/34）。实机：HDMI 修复 ✅、healthd 拔线熄屏 ✅、空指针补丁 ✅；**充电屏在 enforcing 下仍不显示**——permissive 下同脚本可绘制，三层 selinux 授权已核验入策略，残留拒绝被 ratelimit 吞掉。下一步：进 Android 后 `setprop ctl.start roc-charge-screen` 实时复现抓 dmesg（此法已两次命中）。设备 system 分区留有测试直推文件，发布升级包覆盖后自然清除 |
+| **issue #1 关机充电修复（patch6 后新增原生绘制器，待实机验证）** | `docs/ISSUE1_CHARGER_SCREEN_20261204.md`（根因/方案/三轮验证 + 12-06 取证全记录） | 充电模式三断链已修并发布 patch6（hw rc / process_key 空指针 / selinux 三层授权）。12-06 对发布镜像逐层取证：**patch6 的文件、xattr、rc、编译策略全部正确**（含 precompiled_sepolicy 已编入全部授权；fb0/rootfs/sysfs 是 patch5 时代存量授权）——"enforcing 残留拒绝"在镜像层面无法再定位，剩下的是脚本动态链（shebang 解释器、toybox fork/exec、rootfs 读）未在实机复核。healthd 不画图定型为 BSP `screen_on` 门恒 false（与 SELinux 无关），未改。**新增修复：`roc_charge_screen` 静态 ELF**（纯 syscall 渲染同款六帧，`tools/test_charge_screen_geometry.py` 6/6 逐字节一致；执行链每环均有实机或策略实证），rc 以 `roc-charge-screen-native` 与脚本并存（同像素双保险）；门禁 +3 断言、manifest 锁同步。下一步：构建机出包 → 实机充电开机看充电屏；仍不显示则用 `ctl.start roc-charge-screen` / `ctl.start roc-charge-screen-native` 分别探针抓 dmesg |
 | ~~用户验证新升级包/卡刷包~~ **✅ 已验证（12-01）** | release v0.0.4-patch3 资产（12-01 修复版） | 全新 TF 卡整卡刷实测通过：**导航自启三证据全过**（长按 Menu=快捷设置 / 应用内 B=返回 / 应用内 Menu=桌面），零 userdata 残留首启即生效；默认桌面/WiFi 扫描/BT 扫描同步确认。release 页已附实测注记，程序见 `docs/PATCH3_FRESH_FLASH_VERIFICATION_20261201.md`。遗留小项：WiFi 混合 AP 实连、recovery 进菜单（回归确认级，非阻塞） |
 | ~~双击 Menu 后台管理器~~ **已放弃（12-01）** | `~/Documents/35xx-plus/taskmanager-holdout/`（**NOTES-20261201.md** 全记录） | 真机三轮定位后用户决策放弃——小内存设备无必要：①`ro.config.low_ram=true`，AMS 秒杀后台缓存进程（events 日志实锤）；②服务实跑 `platform_app` 域，SELinux 只许读同域进程 /proc，原设计注释声称的 su 域映射在树里不存在；③adb 注入键不进无障碍过滤器（验证必须物理按键）。期间修复 5 个真 bug（轴输入直译/焦点持有/prefs 读写/泄漏面板/杀灭诚实回报，诊断 APK 留档 built/），设备已恢复 release 版。**模块陷阱仍需记住：导航真身是 source64 的 ROCNavigation**（rgsp/RGSPNavigation 被 filter-out，改错目录产物进不了设备） |
 | ~~VPU 系统级硬解接线~~ **✅ 已接线并发布 v0.0.4-patch5（12-03，含 WebView 153 与 LeanKeyboard）** | 实录 `docs/VPU_WIRING_M0W4_RESULTS_20261201.md`；ABI 补丁 `/Volumes/MORE/roc-build/binary-fixes/20261201-cedarx-abi/` | H.264/HEVC/VP9 三格式 MediaCodec 硬解全通（实机分量级 62–64fps 零崩溃）。根因：上游 androidq_64 三个"64 位"库实为 32 位 ELF（已换 amm60_64 正确版）；cedar_dev 权限 0660 mediacodec 进 ueventd；管线修复 vendor.img 此前从不重打（已接 make vendorimage+断言）；门禁扩 17 项。**整包上电回归已通过（12-02：分区直写实机，三格式 61.9–64.8fps 零干预全过，release notes 已回填）**；发布管线外置盘依赖 binary-fixes 目录（doctor 已强制校验哈希） |

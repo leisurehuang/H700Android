@@ -6,3 +6,8 @@
 # roc-charge-screen service script: dedicated exec type so the charger domain
 # can use it as its entrypoint (see roc_charger_screen.te).
 /system/bin/roc-charge-screen\.sh u:object_r:roc_charge_screen_exec:s0
+# Native charge-screen painter: same exec type, so roc_charger_screen.te's
+# entrypoint/init-execute grants cover it unchanged. The binary itself needs
+# only stock charger grants (sysfs_batteryinfo read, graphics_device fb0
+# write, kmsg_device write); static linking avoids linker/libc reads.
+/system/bin/roc_charge_screen    u:object_r:roc_charge_screen_exec:s0

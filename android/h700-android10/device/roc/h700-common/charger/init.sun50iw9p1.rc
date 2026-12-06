@@ -19,3 +19,16 @@ service roc-charge-screen /system/bin/roc-charge-screen.sh
     user root
     group root
     seclabel u:r:charger:s0
+
+# Native charge screen (2026-12-06): one static ELF rendering the same
+# byte-identical frames with plain fb0/sysfs/kmsg syscalls. It reuses the
+# exec path proven live on device (init -> seclabel charger, same as
+# vendor.charger) and drops the script's unproven-on-device steps (kernel
+# shebang interpreter load in the charger domain, toybox fork/execs, rootfs
+# reads). Both painters draw identical pixels, so whichever chain works
+# wins with no visible difference.
+service roc-charge-screen-native /system/bin/roc_charge_screen
+    class charger
+    user root
+    group root
+    seclabel u:r:charger:s0

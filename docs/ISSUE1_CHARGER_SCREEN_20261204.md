@@ -45,6 +45,46 @@
 
 **下一步（未执行）**：回到 Android 后用 `setprop ctl.start roc-charge-screen` 实时复现执行上下文，当场抓 dmesg 拒绝记录（该方法前两轮分别定位到 init execute 与 shell_exec read 两处缺失）。
 
+## 发布镜像取证与原生补强（2026-12-06）
+
+patch6 发布后仍未闭环。本次在没有设备的情况下，直接把 12-05 发布的 `roc-update.zip`（system/vendor）解开做了逐层取证，并补了一个不依赖未证实执行链的原生绘制器。
+
+### 取证结论：patch6 的执行链在镜像里是完整的
+
+对发布镜像逐一核验（debugfs + 明文 CIL + 二进制策略）：
+
+- **文件**：`/system/bin/roc-charge-screen.sh`（0755）、`/system/bin/sh`（mksh 0755）、`cat/gunzip/sleep`（toybox 符号链接）、6 帧均在，ext4 `security.selinux` xattr 正确（脚本=roc_charge_screen_exec、帧=rootfs、sh=shell_exec）。
+- **rc**：system `/init.rc` 第 10 行导入 vendor hw rc；`on charger → class_start charger` 在；vendor `/etc/init/hw/init.sun50iw9p1.rc` 含两个 charger 服务。
+- **策略**：patch6 的 `precompiled_sepolicy`（vendor 分区，运行时实际加载的就是它）已编入全部三层授权；平台 CIL 里 charger→graphics_device fb0 读写、charger→rootfs 读、charger→sysfs_batteryinfo 读是 **patch5 时代就有的存量授权**；`domain` 属性覆盖 linker/系统库读。
+
+即：静态上 patch6 已经没有任何缺失授权。"enforcing 残留拒绝"在源码/镜像层面无法再定位——剩下的是动态执行链上从未在实机复核的环节（内核对 shebang 解释器的加载、mksh fork/exec 四个 toybox、rootfs 帧读取），patch6 发布前的 ctl.start 探针停在第 2 轮，之后没有跑过第 3 轮。
+
+### healthd 不画图的原因（旁证定型）
+
+`healthd_mode_charger.cpp` 的 `update_screen_state()` 在创建 `HealthdDraw` 之前有 BSP 的 `screen_on` 门：返回 false 则"leave screen off"，**永远不创建 HealthdDraw、不打开 fb0**。本板实机观测（fd 表无 fb0、修复前的 `clear_screen` 空指针崩溃点恰好是 `healthd_draw`）只有一种解释：**screen_on 回调存在且恒为 false**——与 SELinux 无关。`BOARD_CHARGER_ENABLE_SUSPEND` 未定义，所以 request_suspend 是空操作，屏幕保持 ramdisk 帧常亮。本修复不动 healthd。
+
+### 修复：原生绘制器（与脚本并存，像素完全一致）
+
+新增 `device/roc/h700-common/charger/roc_charge_screen.c`（静态 ELF，`PRODUCT_PACKAGES` 编入 `/system/bin/roc_charge_screen`，标签复用 roc_charge_screen_exec）：
+
+- 纯 syscall 渲染：读 sysfs 电量 → 按电量画 640×480 BGRA 电池框+闪电 → 直写 fb0，2 秒一轮；fb0 打不开就下轮重试。
+- **渲染与已发布的 charge_0..5.raw.gz 六帧逐字节一致**（`tools/test_charge_screen_geometry.py` 编译本文件并逐一 diff，实测 6/6 EXACT）——12-04 实机 permissive 验证的正是这批帧的观感，像素不变则证据不变。
+- 执行链每一环都有实证：init→seclabel charger 的 execve 与 vendor.charger 同一条（实机已证明能跑）；init execute + entrypoint 两项授权已在 patch6 策略里编好；fb0/sysfs/kmsg 是 patch5 时代存量授权；静态链接去掉 linker/libc 读取。脚本原有的未证实环节（shebang 解释器、toybox、rootfs 读）全部不存在。
+- rc 新增 `roc-charge-screen-native`（class charger，seclabel 同 charger）；脚本服务保留——两者画的是同样像素，谁先谁后都无可见差异，等效于双保险。
+
+配套：sepolicy file_contexts 加一条标签（.te 不动）；门禁加 3 条断言（native 服务注册、ELF 魔数+内嵌标记）；manifest 锁 +3 新文件、3 处哈希更新。
+
+### 验证状态
+
+- 本机（macOS，host cc）：`tools/test_charge_screen_geometry.py` 6/6 逐字节一致；`test_public_build.py` 11/11 通过；门禁脚本可编译。
+- AOSP 侧编译（soong cc_binary static_exec）与实机验证仍需构建机/设备——**闭环仍以实机充电开机看到充电屏为准**。实机若仍不显示，下一步仍是文档里的 ctl.start 探针：现在两个服务名（`roc-charge-screen` / `roc-charge-screen-native`）可分别单独触发，定位余下环节。
+
+### 已知限制
+
+- 加载帧仍会闪现约 2 秒（改 ramdisk 才能去掉）。
+- 充电屏仍只有图形没有百分比（两种绘制器都不含文字）。
+- healthd 的 screen_on 门未改：healthd 自身仍不画图，屏幕由本修复的两个服务负责。
+
 ## 已知限制
 
 - 加载帧仍会闪现约 2 秒（去掉它要改 boot 分区的 ramdisk）。

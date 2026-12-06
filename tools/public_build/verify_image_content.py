@@ -189,8 +189,25 @@ def main() -> int:
               'service vendor.charger /charger' in htxt
               and 'service roc-charge-screen /system/bin/roc-charge-screen.sh' in htxt
               and 'seclabel u:r:charger:s0' in htxt)
+        check('vendor: init.sun50iw9p1.rc registers native charge screen',
+              'service roc-charge-screen-native /system/bin/roc_charge_screen' in htxt)
     else:
         check('vendor: init.sun50iw9p1.rc present', False)
+
+    # --- system: native charge screen painter (issue #1, 2026-12-06) ---
+    # The script painter above keeps an enforcing-mode chain that was never
+    # re-probed on device (kernel shebang interpreter load in the charger
+    # domain, toybox fork/execs, rootfs reads). roc_charge_screen is one
+    # static ELF on the proven init -> seclabel charger exec path; its
+    # renderer is byte-identical to the committed frames, so the gate checks
+    # the ELF and its embedded marker.
+    ncs = tmp / 'roc_charge_screen'
+    if debugfs_dump(sysraw, '/system/bin/roc_charge_screen', ncs):
+        blob = ncs.read_bytes()
+        check('system: roc_charge_screen is a static ELF',
+              blob.startswith(b'\x7fELF') and b'roc-charge-screen:' in blob)
+    else:
+        check('system: roc_charge_screen present', False)
 
     # --- vendor: VPU hardware decoder declarations + ABI-correct plugins ---
     codecs = tmp / 'media_codecs.xml'

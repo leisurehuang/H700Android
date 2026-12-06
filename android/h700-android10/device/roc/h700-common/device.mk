@@ -69,6 +69,18 @@ PRODUCT_COPY_FILES += \
     device/roc/h700-common/charger/charge_4.raw.gz:root/res/images/charger/charge_4.raw.gz \
     device/roc/h700-common/charger/charge_5.raw.gz:root/res/images/charger/charge_5.raw.gz
 
+# Native charge screen painter (issue #1, 2026-12-06): the 12-05 release
+# shipped a fully-granted enforcing policy (verified inside the published
+# system/vendor images), yet the screen stayed on the ramdisk loading frame,
+# so the script's remaining dynamic steps (kernel shebang interpreter load in
+# the charger domain, four toybox fork/execs, rootfs frame reads) stay
+# unproven on device. The static binary renders the same byte-identical
+# frames with plain fb0/sysfs/kmsg syscalls and reuses the one exec path
+# proven live on device: init -> seclabel u:r:charger:s0 (vendor.charger).
+# It needs no policy beyond what roc_charger_screen.te already grants.
+PRODUCT_PACKAGES += \
+    roc_charge_screen
+
 # In charger mode holding the power key ~2s continues a full boot in place
 # (sys.boot_from_charger_mode=1 -> init.rc "trigger late-init"). Without this
 # property healthd falls back to reboot(RB_AUTOBOOT); a warm reboot keeps the
