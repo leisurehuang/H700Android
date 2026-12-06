@@ -20,6 +20,12 @@ import sys
 import zipfile
 from pathlib import Path
 
+# Official 0.0.4 /vendor/modules/h700_stick_axes.ko: the build whose SHA256 the 004
+# boot ramdisk's /grow/h700-optional-axes.sh pins before it loads the stick module
+# for the selected model (issue #4). tools/test_stick_module_pairing.py keeps the
+# repository module, the product install rule and this pin consistent.
+STICK_MODULE_SHA256 = 'bb5229fda37b9e8eeee562b4042d7564e294a86cc22ba5108a3ac5ad82da4f23'
+
 
 def debugfs_dump(raw: Path, inner: str, out: Path) -> bool:
     r = subprocess.run(['debugfs', '-R', f'dump {inner} {out}', str(raw)],
@@ -216,6 +222,25 @@ def main() -> int:
     for inner in ('/lib64/libbt-vendor.so', '/bin/hw/android.hardware.bluetooth@1.0-service',
                   '/etc/bluetooth/rtkbt.conf', '/etc/init/roc-bt.rc'):
         check(f'vendor: {inner} present', debugfs_dump(venraw, inner, tmp / Path(inner).name))
+
+    # --- vendor: stick module paired with the 004 boot chain (issue #4, 2026-12-06) ---
+    # ROC_USE_004_BOOT brings the official five-panel model menu and its ramdisk
+    # helper /grow/h700-optional-axes.sh, the ONLY stick loader (the legacy su
+    # service stays retired). It insmods /vendor/modules/h700_stick_axes.ko with
+    # profile=<model chosen in the boot menu> only if the file's SHA256 equals the
+    # one it pins. The vendor partition is rebuilt from this tree, so it must ship
+    # that exact module; a legacy 0.0.1 build (rg34xxsp-only, 1.5GiB RAM gate) or a
+    # stale staging leftover is refused ("module hash mismatch") and every stick
+    # model (40XX H/V, 35XX H, 34XX SP, CubeXX, 35XX Pro) boots without analog
+    # sticks and L3/R3 while the model selection itself is correct.
+    ko = tmp / 'h700_stick_axes.ko'
+    if debugfs_dump(venraw, '/modules/h700_stick_axes.ko', ko):
+        body = ko.read_bytes()
+        check('vendor: h700_stick_axes.ko is the module pinned by the 004 boot helper',
+              len(body) == 30800 and hashlib.sha256(body).hexdigest() == STICK_MODULE_SHA256,
+              f'{len(body)} bytes')
+    else:
+        check('vendor: /modules/h700_stick_axes.ko present', False)
 
     # --- vendor: HDMI audio card mapping + framework hotplug (2026-12-05, issue#2) ---
     # The H700 kernel registers the HDMI PCM as card "ahubhdmi"; cupid's

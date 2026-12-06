@@ -68,3 +68,6 @@ android/h700-android10/device/roc/roc_os_release_candidate/sepolicy/private/prop
 /tools/input_profiles/stick_recovery_build_v2/run.ps1 -text
 /tools/input_profiles/stick_recovery_package_v2/run.ps1 -text
 /tools/release/package_003.ps1 -text
+
+# The vendor stick module is byte-pinned by the 0.0.4 boot helper (issue #4).
+android/h700-android10/device/roc/rgsp/input/prebuilt/h700_stick_axes.ko -text
