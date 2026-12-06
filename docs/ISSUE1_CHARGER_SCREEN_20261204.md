@@ -65,11 +65,11 @@ patch6 发布后仍未闭环。本次在没有设备的情况下，直接把 12-
 
 ### 修复：原生绘制器（与脚本并存，像素完全一致）
 
-新增 `device/roc/h700-common/charger/roc_charge_screen.c`（静态 ELF，`PRODUCT_PACKAGES` 编入 `/system/bin/roc_charge_screen`，标签复用 roc_charge_screen_exec）：
+新增 `device/roc/h700-common/charger/roc_charge_screen.c`（原生 ELF，`PRODUCT_PACKAGES` 编入 `/system/bin/roc_charge_screen`，标签复用 roc_charge_screen_exec）：
 
 - 纯 syscall 渲染：读 sysfs 电量 → 按电量画 640×480 BGRA 电池框+闪电 → 直写 fb0，2 秒一轮；fb0 打不开就下轮重试。
 - **渲染与已发布的 charge_0..5.raw.gz 六帧逐字节一致**（`tools/test_charge_screen_geometry.py` 编译本文件并逐一 diff，实测 6/6 EXACT）——12-04 实机 permissive 验证的正是这批帧的观感，像素不变则证据不变。
-- 执行链每一环都有实证：init→seclabel charger 的 execve 与 vendor.charger 同一条（实机已证明能跑）；init execute + entrypoint 两项授权已在 patch6 策略里编好；fb0/sysfs/kmsg 是 patch5 时代存量授权；静态链接去掉 linker/libc 读取。脚本原有的未证实环节（shebang 解释器、toybox、rootfs 读）全部不存在。
+- 执行链每一环都有实证：init→seclabel charger 的 execve 与 vendor.charger 同一条（实机已证明能跑）；init execute + entrypoint 两项授权已在 patch6 策略里编好；fb0/sysfs/kmsg 是 patch5 时代存量授权；linker/libc 读取为 `domain` 属性存量授权（vendor.charger 同为动态 ELF，实机已验证）。脚本原有的未证实环节（shebang 解释器、toybox、rootfs 读）全部不存在。
 - rc 新增 `roc-charge-screen-native`（class charger，seclabel 同 charger）；脚本服务保留——两者画的是同样像素，谁先谁后都无可见差异，等效于双保险。
 
 配套：sepolicy file_contexts 加一条标签（.te 不动）；门禁加 3 条断言（native 服务注册、ELF 魔数+内嵌标记）；manifest 锁 +3 新文件、3 处哈希更新。

@@ -74,10 +74,11 @@ PRODUCT_COPY_FILES += \
 # system/vendor images), yet the screen stayed on the ramdisk loading frame,
 # so the script's remaining dynamic steps (kernel shebang interpreter load in
 # the charger domain, four toybox fork/execs, rootfs frame reads) stay
-# unproven on device. The static binary renders the same byte-identical
-# frames with plain fb0/sysfs/kmsg syscalls and reuses the one exec path
-# proven live on device: init -> seclabel u:r:charger:s0 (vendor.charger).
-# It needs no policy beyond what roc_charger_screen.te already grants.
+# unproven on device. This binary renders the same byte-identical frames
+# with plain fb0/sysfs/kmsg syscalls and reuses the one exec path proven live
+# on device: init -> seclabel u:r:charger:s0 (vendor.charger). It needs no
+# policy beyond what roc_charger_screen.te already grants (its linker/libc
+# reads are stock `domain` grants, exercised by vendor.charger on device).
 PRODUCT_PACKAGES += \
     roc_charge_screen
 

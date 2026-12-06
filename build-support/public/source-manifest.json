@@ -46,8 +46,8 @@
     },
     {
       "path": "device/roc/h700-common/device.mk",
-      "bytes": 5333,
-      "sha256": "3f422aa03d06530b007bb2bd6da29b49b8b5077a6095fadc5fd8f8f599894d91",
+      "bytes": 5418,
+      "sha256": "6602b7245c19a64e61b71a190cce0d4eb678638ed0402afa56c5adca0ded29df",
       "mode": 511,
       "input": {
         "kind": "repository",
@@ -2236,8 +2236,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/sepolicy/private/file_contexts",
-      "bytes": 918,
-      "sha256": "229ca8bca2625e2004e07bf5c0dc9989db91ca56106933d3f64f26c653485351",
+      "bytes": 915,
+      "sha256": "2a78f687c914984cafc0c50e59214da0e4733eaea01acdd5ca3eb09db5e6b962",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17886,8 +17886,8 @@
     },
     {
       "path": "device/roc/h700-common/charger/init.sun50iw9p1.rc",
-      "bytes": 1629,
-      "sha256": "56c3e4d27613c174265eddcacb3bad62cb6ec3523ec347b5234fdfbde93bf46c",
+      "bytes": 1622,
+      "sha256": "37b451ef4b66e2c6087efb35b6ed6c036d5fc83958c6529e0c5207da9f719d80",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17966,8 +17966,8 @@
     },
     {
       "path": "device/roc/h700-common/charger/roc_charge_screen.c",
-      "bytes": 7692,
-      "sha256": "78d7658c1200fc50d1163c3769e073832c19c3b0dd18f7180b6bec023d836ba9",
+      "bytes": 7790,
+      "sha256": "eb326d9235af3c97afc255d496a543f9db356a795216ca1728d67c4cfd2d263a",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17986,8 +17986,8 @@
     },
     {
       "path": "device/roc/h700-common/charger/Android.bp",
-      "bytes": 537,
-      "sha256": "1fd2be3df099df904e37de00cd04bc568a8b15361a5e19c79f675b7cbb66fb5d",
+      "bytes": 657,
+      "sha256": "0a8093299f710e2cd02229dd9d0b7b6313e058b4e8a6f1059c78f58124235ff9",
       "mode": 420,
       "input": {
         "kind": "repository",

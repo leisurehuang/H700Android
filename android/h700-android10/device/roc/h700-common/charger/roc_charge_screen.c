@@ -14,8 +14,9 @@
  * runs vendor.charger). Every access it needs is already granted by the
  * compiled policy: entrypoint/init execute on roc_charge_screen_exec,
  * charger read on sysfs_batteryinfo, charger write on graphics_device fb0,
- * charger write on kmsg_device. Static linking drops the linker/libc reads
- * entirely.
+ * charger write on kmsg_device. Like vendor.charger itself, the binary is
+ * dynamic; its linker/libc reads are stock `domain` grants that vendor.charger
+ * already exercises on device.
  *
  * The rendered frames are byte-identical to the committed
  * device/roc/h700-common/charger/charge_{0..5}.raw.gz (640x480 BGRA, gray

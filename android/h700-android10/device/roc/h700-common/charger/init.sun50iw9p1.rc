@@ -20,7 +20,7 @@ service roc-charge-screen /system/bin/roc-charge-screen.sh
     group root
     seclabel u:r:charger:s0
 
-# Native charge screen (2026-12-06): one static ELF rendering the same
+# Native charge screen (2026-12-06): one ELF rendering the same
 # byte-identical frames with plain fb0/sysfs/kmsg syscalls. It reuses the
 # exec path proven live on device (init -> seclabel charger, same as
 # vendor.charger) and drops the script's unproven-on-device steps (kernel

@@ -1,11 +1,12 @@
 // ROC OS native charge screen (issue #1, 2026-12-06). See roc_charge_screen.c
 // for why this ships beside the shell-script painter instead of replacing it:
-// it reuses the on-device-proven init -> seclabel charger exec path and needs
-// only stock policy grants, while the script remains as a fallback.
+// it reuses the on-device-proven init -> seclabel charger exec path. Dynamic
+// like every other charger-domain binary (vendor.charger itself): its linker
+// and libc reads are stock `domain` grants, present in the compiled policy
+// since patch5 and exercised by vendor.charger on device.
 cc_binary {
     name: "roc_charge_screen",
     srcs: ["roc_charge_screen.c"],
-    static_exec: true,
     stl: "none",
     cflags: [
         "-std=c11",
