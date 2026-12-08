@@ -9,10 +9,17 @@ roc_user_retired := system/etc/rgsp/leanback.sha256 system/etc/init/h700-network
     system/bin/rgsp-wifi-adb-session.sh
 roc_user_retired_sources := device/roc/rgsp/configs/leanback.sha256 device/roc/rgsp/h700-network-validation-defaults.rc device/roc/rgsp/h700-network-validation-defaults.sh device/roc/rgsp/rgsp-wallpapers.rc device/roc/rgsp/rgsp-wallpapers.sh device/roc/rgsp/input/rgsp-stick-axes.rc device/roc/rgsp/input/rgsp-stick-axes.sh device/roc/rgsp/rgsp-input-bringup.rc device/roc/rgsp/rgsp-input-prepare.sh device/roc/rgsp/rgsp-kmsg-start.sh device/roc/rgsp/rgsp-wifi-adb-session.sh
 # BSP resolves inherited copies late; the first destination wins.
+# The 0.0.4 boot chain's ramdisk helper (/grow/h700-optional-axes.sh) is the only
+# stick loader: it insmods this module with profile=<the model chosen in the boot
+# menu> and only when the file's SHA256 equals the one it pins. Ship that exact
+# module; the legacy su service above stays retired because the module is already
+# loaded before Android starts (issue #4: without an install rule the vendor image
+# carried a stale 0.0.1 module, which the helper refuses, leaving no analog sticks).
 PRODUCT_COPY_FILES := \
     device/roc/roc_os_release_candidate/configs/h700-auto-display.json:vendor/etc/dispconfigs/h700-rgsp-lcd.json \
     device/roc/roc_os_release_candidate/configs/rgsp_fix63_graphics.rc:system/etc/init/rgsp_fix63_graphics.rc \
     device/roc/rgsp/prebuilts/local/mali_kbase.ko:vendor/modules/mali_kbase.ko \
+    device/roc/rgsp/input/prebuilt/h700_stick_axes.ko:vendor/modules/h700_stick_axes.ko \
     device/roc/roc_os_release_candidate/configs/roc-source64-startup.rc:system/etc/init/roc-source64-startup.rc \
     device/roc/roc_os_release_candidate/configs/h700-usb-configfs.rc:system/etc/init/h700-usb-configfs.rc \
     device/roc/roc_os_release_candidate/configs/roc-audio-interface.rc:vendor/etc/init/roc-audio-interface.rc \
