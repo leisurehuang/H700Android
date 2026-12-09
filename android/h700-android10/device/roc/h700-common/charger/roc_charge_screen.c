@@ -35,7 +35,7 @@
 #include <unistd.h>
 
 #define FB_PATH "/dev/graphics/fb0"
-#define CAPACITY_PATH "/sys/class/power_supply/battery/capacity"
+#define CAPACITY_PATH "/sys/class/power_supply/axp2202-battery/capacity"
 #define KMSG_PATH "/dev/kmsg"
 
 #define FB_WIDTH 640

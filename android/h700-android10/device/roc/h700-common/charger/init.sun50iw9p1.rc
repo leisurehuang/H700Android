@@ -17,7 +17,7 @@ service vendor.charger /charger
 service roc-charge-screen /system/bin/roc-charge-screen.sh
     class charger
     user root
-    group root
+    group root graphics
     seclabel u:r:charger:s0
 
 # Native charge screen (2026-12-06): one ELF rendering the same
@@ -30,5 +30,5 @@ service roc-charge-screen /system/bin/roc-charge-screen.sh
 service roc-charge-screen-native /system/bin/roc_charge_screen
     class charger
     user root
-    group root
+    group root graphics
     seclabel u:r:charger:s0

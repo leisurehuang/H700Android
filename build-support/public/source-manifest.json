@@ -17885,8 +17885,8 @@
     },
     {
       "path": "device/roc/h700-common/charger/init.sun50iw9p1.rc",
-      "bytes": 1622,
-      "sha256": "37b451ef4b66e2c6087efb35b6ed6c036d5fc83958c6529e0c5207da9f719d80",
+      "bytes": 1640,
+      "sha256": "3afcc122428eb805028b1e0a48a07362660178b6065124299f1c1a1f2ff26677",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -17965,8 +17965,8 @@
     },
     {
       "path": "device/roc/h700-common/charger/roc_charge_screen.c",
-      "bytes": 7790,
-      "sha256": "eb326d9235af3c97afc255d496a543f9db356a795216ca1728d67c4cfd2d263a",
+      "bytes": 7798,
+      "sha256": "e654b7ba31c42dfcb81172270f6d288c1bcc1d4d79fc324775a11bbabd3f3177",
       "mode": 420,
       "input": {
         "kind": "repository",
