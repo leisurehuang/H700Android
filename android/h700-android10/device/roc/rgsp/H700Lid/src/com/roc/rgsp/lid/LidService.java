@@ -45,7 +45,12 @@ public final class LidService extends Service {
     }
 
     static boolean supported() {
-        return "rgsp".equals(property("ro.product.device"))
+        // The input_profile product default is rg34xxsp on every H700 device and
+        // the lid GPIO node exists on boards without a lid, so the profile alone
+        // must not decide: only clamshell-shaped machines (U-Boot sets
+        // ro.boot.roc_clamshell=1 for the RG34XX SP models) may run this service.
+        return "1".equals(property("ro.boot.roc_clamshell"))
+                && "rgsp".equals(property("ro.product.device"))
                 && "rg34xxsp".equals(property("persist.vendor.rgsp.input_profile"))
                 && SENSOR.canRead();
     }

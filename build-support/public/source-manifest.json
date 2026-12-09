@@ -126,8 +126,8 @@
     },
     {
       "path": "device/roc/rgsp/H700Lid/src/com/roc/rgsp/lid/LidService.java",
-      "bytes": 8379,
-      "sha256": "dc5066a366bb676d45acd64fbcfd76b7eb48e20680fac8c78d62d85fce99fe2e",
+      "bytes": 8763,
+      "sha256": "45f68b804610ab8555d3a80837e5c8095cda14b1037704ef0551ce6856a0f785",
       "mode": 511,
       "input": {
         "kind": "repository",
@@ -1935,8 +1935,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/Lid/src/com/roc/rgsp/lid/LidService.java",
-      "bytes": 8379,
-      "sha256": "dc5066a366bb676d45acd64fbcfd76b7eb48e20680fac8c78d62d85fce99fe2e",
+      "bytes": 8763,
+      "sha256": "45f68b804610ab8555d3a80837e5c8095cda14b1037704ef0551ce6856a0f785",
       "mode": 420,
       "input": {
         "kind": "repository",
