@@ -94,3 +94,21 @@ eject）→ 才能弹盘。
 纯 WPA3 不可用（驱动 v5.5.1 限制）；VPU 系统级硬解未接线（CedarX 直连
 可用）；OTG 未解；热重启后 SDIO 可能需物理关机复位；eng 变体含 adb root
 不建议安全敏感环境。
+
+## 7. patch8 · 关机充电闭环与 Lid 门控（2026-12-10）
+
+- issue#1 关机充电**全链路闭环**：PR #3 原生绘制器（roc_charge_screen，
+  像素六帧 6/6 一致，与脚本链并存双保险）+ 首刷实机验证挖出的两处
+  运行时断点修复（ff3ab36）：①充电服务补 `graphics` 补充组——fb0 为
+  system:graphics 0660，root 非属主开它需 DAC_OVERRIDE 而 charger 域
+  无此授权（**permissive 通过/enforcing 失败的历史谜题即此**，脚本链
+  同受影响）；②电量节点为 `axp2202-battery/capacity` 非 battery/。
+  实机验证动画显示，issue#1 已关闭
+- issue#6 Lid 门控（ro.boot.roc_clamshell==1 硬门控）随 patch8 入镜像；
+  修复 commit e0f64f6
+- 教训入库：**活体探针法**（ctl.start 服务 + /proc/pid/fd + dmesg AVC）
+  比"刷了再看"快一个数量级；门禁两次拦截真事故（patch7 摇杆模块、
+  patch8 漏 vendor）；"容器仓库滞后"是树同步事故之源——**拷树文件前
+  必须先把 /work/H700Android 同步到与 Mac 同 commit**
+- patch8 资产：升级包 4f040173…（587,701,894 B）/ 整卡 defb8ded…
+  （671,824,557 B）；notes 见 docs/releases/v0.0.4-patch8-notes.md
