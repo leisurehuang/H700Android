@@ -49,6 +49,10 @@ eject）→ 才能弹盘。
   （`docker cp` 对部分路径失效；`<<heredoc` 会被外层 shell 吃掉 `$()`）
 - 大量读 /work 时 docker exec 会超时（Rosetta 慢），加大 timeout
 - exFAT 外置盘会不断生成 `._*`/`.DS_Store` 幽灵——随见随删，已进 .gitignore
+- **gh 上传资产必须走本机代理**：`uploads.github.com` 在本网络直连超时
+  （github.com 本体可达）。上传前 `export HTTPS_PROXY=http://127.0.0.1:7897
+  HTTP_PROXY=http://127.0.0.1:7897`（Clash Verge，端口以 `scutil --proxy`
+  实测为准）；git push/gh api 不受影响
 - 升级包 zip 结构：`META/MANIFEST`（format=1 + 双 sparse sha256）+ sparse
   system/vendor；recovery 端流式校验后才写分区
 

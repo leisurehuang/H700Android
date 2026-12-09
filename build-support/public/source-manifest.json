@@ -126,8 +126,8 @@
     },
     {
       "path": "device/roc/rgsp/H700Lid/src/com/roc/rgsp/lid/LidService.java",
-      "bytes": 8379,
-      "sha256": "dc5066a366bb676d45acd64fbcfd76b7eb48e20680fac8c78d62d85fce99fe2e",
+      "bytes": 8763,
+      "sha256": "45f68b804610ab8555d3a80837e5c8095cda14b1037704ef0551ce6856a0f785",
       "mode": 511,
       "input": {
         "kind": "repository",
@@ -696,19 +696,18 @@
     },
     {
       "path": "device/roc/rgsp/input/prebuilt/h700_stick_axes.ko",
-      "bytes": 20160,
-      "sha256": "9c8eacf887cd9d00f5416c05b24118ce625e4deef73003f79ea1805c6a31faf5",
-      "mode": 511,
+      "bytes": 30800,
+      "sha256": "bb5229fda37b9e8eeee562b4042d7564e294a86cc22ba5108a3ac5ad82da4f23",
+      "mode": 420,
       "input": {
-        "kind": "image",
-        "partition": "vendor",
-        "path": "/modules/h700_stick_axes.ko"
+        "kind": "repository",
+        "path": "android/h700-android10/device/roc/rgsp/input/prebuilt/h700_stick_axes.ko"
       }
     },
     {
       "path": "device/roc/rgsp/input/prebuilt/kernel-abi.json",
       "bytes": 297,
-      "sha256": "a46fa1d3eae4a95689a7f5698caf9e18f6a75b63f5e2e76631e8e2f5b1588184",
+      "sha256": "c0153368bc47d0b0275006e3fbd504d3802c81b0fdbbb2348ad54f52969515c8",
       "mode": 511,
       "input": {
         "kind": "repository",
@@ -1936,8 +1935,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/Lid/src/com/roc/rgsp/lid/LidService.java",
-      "bytes": 8379,
-      "sha256": "dc5066a366bb676d45acd64fbcfd76b7eb48e20680fac8c78d62d85fce99fe2e",
+      "bytes": 8763,
+      "sha256": "45f68b804610ab8555d3a80837e5c8095cda14b1037704ef0551ce6856a0f785",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -2226,8 +2225,8 @@
     },
     {
       "path": "device/roc/roc_os_release_candidate/roc_os_release_candidate.mk",
-      "bytes": 6183,
-      "sha256": "30c7c90578a2935783c7d0ca3c5c921a31c4394c190ebeaa39a586e387f833b2",
+      "bytes": 6767,
+      "sha256": "8b95d6578afc640b01ec5338629bf4b0aa1fd093d5e213bfc26f6a5c2d330a32",
       "mode": 420,
       "input": {
         "kind": "repository",
@@ -18014,10 +18013,10 @@
   ],
   "statistics": {
     "files": 1798,
-    "new_payload_bytes": 3576800,
+    "new_payload_bytes": 3577384,
     "input_kinds": {
-      "repository": 665,
-      "image": 8,
+      "repository": 666,
+      "image": 7,
       "source": 1125
     }
   },

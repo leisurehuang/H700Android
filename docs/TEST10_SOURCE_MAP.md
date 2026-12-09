@@ -71,6 +71,14 @@ bash tools/public_build/run-limited.sh \
 
 当前摇杆回归预期 38 个候选场景、6 个冻结旧代码负控、1846 项检查，并模拟真实保留位读回行为。硬件 API、导航时钟和部分 Android 边界采用测试替身，主机检查不能替代实体机型覆盖。
 
+社区版（`ROC_USE_004_BOOT=1` 的 0.0.4 引导链）另有一项不需要构建树的主机回归：
+
+```sh
+python3 tools/test_stick_module_pairing.py
+```
+
+它核对 vendor 分区装入的摇杆模块正是该引导链 ramdisk helper 钉住的构建：模块字节、产品安装规则、manifest 绑定，以及按所选机型加载的 helper 行为，共 42 项。缘由见 [issue #4 记录](ISSUE4_STICK_MODULE_20261206.md)。
+
 ## 作者流程的边界
 
 Test11 封装仍绑定固定 Test8 父镜像、BSP 和历史审计产物，部分路径为作者缓存；面板机器码证明也依赖既有探针与 FDT 审计。0.0.3 再绑定精确 Test11 做版本定点更新。公开源码供实现和变更审阅，不代表干净克隆能一步重建同字节正式整卡。
