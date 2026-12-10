@@ -5,7 +5,51 @@
 > 配合 `docs/SETUP-dev.md`（环境地图）、`docs/WORKSPACE_RECOVERY.md`
 > （灾备）、`docs/ROSETTA_BUILD_20261125.md`（全部排障实录）使用。
 
-## 0. 开工前必读的三条铁律
+## 0. 重装系统后从零恢复（Runbook · 2026-12-10 版）
+
+**Mac 格式化会丢的只有宿主层**：OrbStack 及其容器定义（镜像已导出）、
+gh/ssh/adb 凭据（已备份）、Documents 符号链接（一条命令重建）。
+**外置盘 MORE 上的一切原样存活**：git 真源（/Volumes/MORE/35xx-plus）、
+/work 构建盘（roc-build.ext4.img：源码树/构建输出/keys/ccache 全在）、
+官方镜像基线、容器镜像 tar、patch7/8 资产、host-backup 凭据备份。
+
+前置安装：OrbStack（含 docker，确认 Rosetta 启用）、git、python3、gh、
+adb（platform-tools）、Clash Verge（gh 上传走本机代理，端口见 `scutil --proxy`）。
+
+```sh
+# 1) 凭据恢复（host-backup/ 在 /Volumes/MORE/roc-build/，含私钥勿外传）
+mkdir -p ~/.ssh ~/.android
+cp /Volumes/MORE/roc-build/host-backup/id_ed25519* ~/.ssh/ && chmod 600 ~/.ssh/id_ed25519
+cp /Volumes/MORE/roc-build/host-backup/adbkey* ~/.android/
+ssh -T git@github.com          # 应问候 leisurehuang
+gh auth login                  # 交互登录（或 gh auth token 方式）
+
+# 2) 符号链接（唯一约定入口，所有文档/脚本按此路径工作）
+ln -s /Volumes/MORE/35xx-plus ~/Documents/35xx-plus
+
+# 3) 容器复活（镜像已烘焙全部 apt 依赖；约 1.33GB tar 已备份在 roc-build/）
+docker load -i /Volumes/MORE/roc-build/roc-build-deps-image.tar.gz
+docker run -d --name roc-build --privileged --platform linux/amd64 \
+  -v /Volumes/MORE:/more -v /Users/lei/Documents/35xx-plus:/mac \
+  roc-build:deps sleep infinity
+
+# 4) /work 复活（loop 挂载 + swap——跳过这步 /work 是空的）
+bash /Volumes/MORE/roc-build/start.sh
+
+# 5) 验证三件套
+release.sh --doctor 2>&1 | tail -3      # 期望 1798 文件零漂移 + binding 一致
+git -C ~/Documents/35xx-plus/H700Android status --porcelain | wc -l   # 期望 0
+adb devices                             # 插设备；恢复过 adbkey 免授权
+
+# 6) 之后一切按本文档第 4/6 节日常循环与发布管线走
+```
+
+兜底：若 docker load 不可用（如换架构），按 SETUP-dev 第二节从
+ubuntu:24.04 重装 apt 依赖重建 roc-build:deps（约 30 分钟，清单在该节）。
+若外置盘损坏：灾备重建见 WORKSPACE_RECOVERY.md（android.tar.gz 基线 +
+overlay 全量 prepare，代价 12-20h 编译）。
+
+## 0a. 开工前必读的三条铁律
 
 1. **Mac 仓库是唯一真源**：`~/Documents/35xx-plus/H700Android`（origin =
    fork `leisurehuang/H700Android`）。容器内 `/work/H700Android` 只是镜像，
