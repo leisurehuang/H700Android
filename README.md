@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [当前状态](docs/CURRENT_STATUS.md) · [下载与校验](docs/PUBLIC_DOWNLOADS.md) · [构建指南](docs/PUBLIC_BUILD.md)
 
-**当前正式版 0.0.4 · 2026-11-22**。社区增强版 **v0.0.4-patch6 · 2026-12-05**（[Releases](https://github.com/leisurehuang/H700Android/releases)：HDMI 音频路由修复 + Recovery v2（TF1 直读升级/新界面）+ 关机充电模式部分修复；patch5 的 VPU 三格式硬解接线 + WebView 153 + LeanKeyboard 输入法 + 蓝牙/WiFi/自启全链路修复全部保留）。一张系统卡支持十二款 H700 掌机。首次开机默认进入 35XX H 组，音量键切换五组面板，十字键只在当前组内选机型。保存后，下次按电源直接进入 Android。
+**当前正式版 0.0.4 · 2026-11-22**。社区增强版 **v0.0.4-patch8 · 2026-12-10**（[Releases](https://github.com/leisurehuang/H700Android/releases)：**关机充电动画全链路闭环（issue#1）** + **全机型摇杆修复（issue#4）** + 翻盖服务机型门控（issue#6）+ HDMI 音频修复 + Recovery v2（TF1 直读升级/新界面）；patch4-5 的 VPU 三格式硬解接线 + WebView 153 + LeanKeyboard 输入法 + 蓝牙/WiFi/自启全链路修复全部保留）。一张系统卡支持十二款 H700 掌机。首次开机默认进入 35XX H 组，音量键切换五组面板，十字键只在当前组内选机型。保存后，下次按电源直接进入 Android。
 
 [各机型首次开机按键表](docs/H700_BOOT_GUIDE_0.0.4_zh-CN.md) · [0.0.4 发行说明](docs/ROC_OS_0.0.4_20261122.md) · [网盘与 SHA-256](docs/PUBLIC_DOWNLOADS.md)
 
@@ -50,7 +50,8 @@
 | **HDMI 音频路由修复（外接电视出声）** | ✅ 实测 | 双断链：本产品无 CEC，AudioService 从不接收 HDMI 连接状态（补 ACTION_HDMI_PLUGGED → AUX_DIGITAL 路由）；audio_platform_info 把 OUT_HDMI 映射到不存在的 sndhdmi 卡（改映射 ahubhdmi）。实测：插 HDMI 电视出声、拔线回喇叭，铃声仍走喇叭（AOSP 标准）。发布于 v0.0.4-patch6 |
 | **Recovery v2（TF1 直读升级 + 图形界面）** | ✅ 实测 | 升级作者 gtr85566-coder 的 ROCOS RECOVERY v2：LVGL 3×3 网格界面（UPDATE/BACKUP/RESTORE/FLASH/USB/LOGS/REBOOT/BOOTLOADER/POWER OFF），升级包可放 **TF1 用户数据根**（MTP 直传 `roc-update.zip`，无需 TF2），TF2 兜底；写前 SHA-256/CRC 校验，只写 system/vendor。与 v1 的 keycheck/simgstream 逐字节同源。发布于 v0.0.4-patch6 |
 | **免卡刷升级包** | ✅ 三轮实测 | 升级包放 TF2 根目录，或（patch6 起）**TF1 用户数据根（`/sdcard`，MTP 直传）**→ L1+R1 recovery → UPDATE → 流式校验通过才写分区，只写 system/vendor，**用户数据全保留**。自 v0.0.4-patch4 起升级包同时携带 vendor 分区。基于移植 recovery 并集成作者 [ROCOS RECOVERY v2](tools/rg35xxplus-recovery/v2/README.md)，感谢原作者 |
-| **关机充电模式部分修复** | ⚠️ 部分修复 | 充电开机不再崩溃：healthd 空指针补丁 + 补回 vendor hw rc（vendor.charger 服务恢复注册），**拔线约 10 秒自动熄屏/关机**已恢复。充电画面（自绘充电屏）在 patch6 的 enforcing 下仍不显示；12-06 取证确认发布镜像的授权链完整后，新增原生绘制器 `roc_charge_screen`（原生 ELF，纯 syscall 渲染同款六帧，与脚本并存，像素逐字节一致；调试与取证记录见 [docs/ISSUE1_CHARGER_SCREEN_20261204.md](docs/ISSUE1_CHARGER_SCREEN_20261204.md)）——待构建出包并实机验证；充电中长按电源 2 秒原地开机为预期行为 |
+| **关机充电动画（issue#1 闭环）** | ✅ 实测 | 关机插充电器显示电池+闪电动画循环，拔线约 10 秒自动关机，长按电源 2 秒原地开机。三层拼图：healthd/vendor rc/授权链（patch6）+ 原生绘制器 `roc_charge_screen`（纯 syscall，像素与六帧 6/6 逐字节一致，与脚本并存双保险，PR #3）+ 首刷实机探针挖出的两处运行时断点（fb0 为 system:graphics 0660，charger 域无 DAC_OVERRIDE——**permissive 通过/enforcing 失败的历史谜题即此**；电量节点实为 axp2202-battery）。取证与调试全录见 [docs/ISSUE1_CHARGER_SCREEN_20261204.md](docs/ISSUE1_CHARGER_SCREEN_20261204.md)。发布于 v0.0.4-patch8 |
+| **全机型摇杆修复（issue#4 闭环）** | ✅ 实测 | vendor 装入 0.0.4 引导链钉住的摇杆模块（原为 OUT 残留的 0.0.1 旧模块，哈希不符被拒载，所有带摇杆机型受影响）；`insmod profile=<机型>` 四轴注册实测通过，真 40XX 硬件游戏内确认待验。发布于 v0.0.4-patch7 |
 | IPTV/直播硬解播放（CedarX 直连通道） | ✅ 实测 | xplayerdemo 播 UDP 组播流：VPU 624MHz、H.264 连续解码零崩溃。注意内嵌 2017 年 OpenSSL 仅支持 TLS 1.0/1.1，IPTV 源需 http/udp 形态 |
 | 蓝牙（RTL8821CS） | ✅ 实测 | uart1 H5 全栈：固件下载 132 块/1.15s、HCI 序列全绿、Adapter 稳定 ON、重启持久。真根因是 vendor lib 从不断言 RTS（芯片 CTS 接在 uart1 RTS 上被禁止发送），共 10 项用户态修复，零内核改动 |
 | Recovery（按住 L1+R1 开机进入） | ✅ | TF1 备份/恢复/刷卡/USB 存储/升级安装。注入点已移至 TF1 检测之后（2026-12-01 修复启动时序阻塞，实机回归：正常开机与 recovery 进入均通过）。基于 [gtr85566-coder/rocosrg35xxhrecovery](https://github.com/gtr85566-coder/rocosrg35xxhrecovery) 移植，感谢原作者的 recovery 实现；移植实录见 docs/RG35XXPLUS_RECOVERY_20261129.md |
