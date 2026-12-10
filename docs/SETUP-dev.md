@@ -28,7 +28,7 @@ Mac (Apple M4, APFS)
     ├── android.tar.gz / 0.0.1 / 0.0.4 镜像 ← 灾备基线 + 管线输入
     ├── start.sh / build-launch.sh / card-test.sh / release.sh
     ├── patch3-fix/                        ← 当前发布资产本地副本
-    ├── sync-out/                          ← VPU 硬解实验素材（待办）
+    ├── sync-out/                          ← VPU 硬解实验素材（硬解已上线，留作长尾格式参考）
     └── archive/                           ← 已归档现场（rec-build tar 等）
 ```
 
@@ -94,10 +94,11 @@ Mac (Apple M4, APFS)
 | Recovery（L1+R1，注入点 TF1 检测后） | ✅ 实测 |
 | 导航服务自启（守卫修复） | ✅ 实测 |
 | 升级免卡刷 + 内容门禁 + 一键发布 | ✅ |
-| **VPU 系统级硬解接线**（MediaCodec→allwinner 组件） | ⏳ CedarX 直连已可用；素材在 `sync-out/` |
-| **纯 WPA3-SAE** | ⏳ v5.12 驱动已编译（`rtl8821cs-v512/`），待 nl80211 external-auth 适配 |
-| OTG 主机模式（内核/DTB） | ⏳ 需 longan 内核路线 |
-| 双击 Menu 后台管理器 | ✗ 已放弃（12-01，low_ram 设备无必要；全记录 `~/Documents/35xx-plus/taskmanager-holdout/NOTES-20261201.md`） |
+| VPU 系统级硬解（H.264/HEVC/VP9） | ✅ **已上线**（patch4 起随镜像，CedarX 直连通道并存；长尾格式逐波扩展） |
+| 纯 WPA3-SAE（v5.12 驱动） | ⏳ 未开始（`rtl8821cs-v512/` 仅为早期编译探索；阻塞点：4.9 内核 nl80211 缺 external-auth API） |
+| OTG 主机模式（内核/DTB） | ⏳ 未开始（需 longan 内核路线） |
+| 双击 Menu 后台管理器 | ✗ 已放弃（12-01 low_ram 无必要，12-10 维护者确认；记录 `taskmanager-holdout/NOTES-20261201.md`） |
+| 全机型摇杆（issue#4） | ✅ 已发布（patch7 实机验证模块链路）；真 40XX 硬件游戏内确认**等待社区反馈** |
 
 ## 六、仓库实用工具（tools/）
 
