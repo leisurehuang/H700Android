@@ -18,7 +18,7 @@
 
 ```
 Mac (Apple M4, APFS)
-├── ~/Documents/35xx-plus/H700Android     ← Git 真源（fork，唯一可 push 的副本）
+├── ~/Documents/35xx-plus/H700Android     ← Git 真源（fork；**实际位于 /Volumes/MORE/35xx-plus，Documents 下是符号链接**——整库随外置盘，插盘即用）
 ├── ~/Documents/35xx-plus/                ← 待办产物：taskmanager-holdout/、
 │                                            rtl8821cs-v512/(v5.12 驱动待测)、
 │                                            rocosrg35xxhrecovery/(上游参考)、
